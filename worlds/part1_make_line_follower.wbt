@@ -1,0 +1,79 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "../protos/Microbot.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.20271059725505047 -0.7373260319679144 -0.6444057233940047 5.476660286264754
+  position -1.3129528637332484 -0.6355577865737346 1.1566241117038631
+  follow "BOT120"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 3.5 3.5
+}
+Microbot {
+  hidden position_0_0 291.6343567719633
+  hidden position_0_1 294.4429385279779
+  hidden linearVelocity_0 0.029710460229829497 0.005695005126907814 -4.101120402954458e-06
+  hidden angularVelocity_0 0.0018826784119469716 -2.5555408900959555e-07 0.4996203043430725
+  hidden translation_6 0.0003506436494205012 0.0001561454395513362 -2.4722629681398628e-05
+  hidden rotation_6 -0.7482799839254648 -0.41566720474428864 -0.5170085497905964 2.3526042751327745e-11
+  hidden linearVelocity_6 0.045089893568432 -0.017734075377544505 -6.214415439319939e-05
+  hidden angularVelocity_6 0.001882678411964248 -2.5555407275404396e-07 0.49962030435204136
+  hidden translation_7 0.00031877715151945596 -0.00012495583509219976 -2.5829349005197788e-05
+  hidden rotation_7 0.9562399906134904 -0.21630735182375013 -0.19701829838496757 2.6388743348195473e-10
+  hidden linearVelocity_7 0.01666691690373306 -0.019084897580570245 4.531524310562997e-05
+  hidden angularVelocity_7 0.0018826784119479242 -2.5555409452775093e-07 0.4996203043520417
+  hidden rotation_9 0 -1 0 2.6078326417023474
+  hidden linearVelocity_9 0.048601202345416136 0.0022146052961020957 3.939900234195025e-07
+  hidden angularVelocity_9 -0.17901029722564749 3.995945905447314 0.5035245745134999
+  hidden rotation_10 0 -1 0 5.416414397716923
+  hidden linearVelocity_10 0.011134157272153805 0.0004097441862584688 1.0708616191069479e-07
+  hidden angularVelocity_10 -0.037308275078390116 0.9992322342230323 0.49459284512340046
+  translation 0.4117245311194002 1.463870097933604 0.021495847291545564
+  rotation -0.0014363997866370687 -3.7473511365363316e-06 0.999998968370273 -3.0847231950986442
+  controller "line_follower"
+  controllerArgs [
+    ""
+  ]
+  extensionSlot [
+    DistanceSensor {
+      translation -0.04 -0.05 1.07765e-06
+      rotation 0 -1 0 -1.5708053071795867
+      name "DS_Left"
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.04 0.07 1.07765e-06
+      rotation 0 -1 0 -1.5708053071795867
+      name "DS_Right"
+      type "infra-red"
+    }
+  ]
+}
+DEF Road Transform {
+  translation 0 -0.01 0.001
+  scale 0.015 0.015 0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../protos/trajectory/4_road.obj"
+        ]
+      }
+    }
+  ]
+}
